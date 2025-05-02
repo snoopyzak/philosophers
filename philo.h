@@ -5,6 +5,19 @@
 #include <unistd.h>
 #include <sys/time.h> // gettimeofday
 #include <limits.h>
+#include <errno.h>
+
+// OPCode for mutex | thread funcs
+typedef enum	e_opcode
+{
+	LOCK,
+	UNLOCK,
+	INIT,
+	DESTROY,
+	CREATE,
+	JOIN,
+	DETACH,
+}	t_opcode;
 
 typedef	pthread_mutex_t	t_mutex;
 
@@ -22,8 +35,8 @@ typedef struct s_philo
 	long				meals_count;
 	long				last_meal_time; // time passed since last meal
 	bool				is_full;
-	t_fork				*left_fork;
-	t_fork				*right_fork;
+	t_fork				*first_fork;
+	t_fork				*second_fork;
 	pthread_t			thread_id; // a philo is a thread
 	t_data				*data; // pointer to the data container
 }	t_philo;
@@ -36,9 +49,14 @@ struct s_data // table for all the data
 	long	time_to_sleep;
 	long	num_limit_meals; // [5] flag if -1
 	long	start_sim_time; // time passed since the program started
-	bool	simulation_over; // flag to stop the simulation if a philo dies or all are full
+	bool	end_simulation; // flag to stop the simulation if a philo dies or all are full
 	t_fork	*forks;
 	t_philo	*philos;
 };
 
 void	error_exit(const char *error);
+void	parse_input(t_data *data, char **av);
+void	*safe_malloc(size_t bytes);
+void	safe_mutex_handle(t_mutex *mutex, t_opcode opcode);
+void	safe_thread_handle(pthread_t *thread, void *(*f)(void *), void *data, t_opcode opcode);
+void	data_init(t_data *data);
