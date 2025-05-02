@@ -3,7 +3,7 @@
 //	arguments look like this: ./philo 5 {time to die} {time to eat} {time to sleep} maybe{number of meals[5]}
 int	main(int ac, char **av)
 {
-	t_data_container	data;
+	t_data	data;
 
 	if (ac == 5 || ac == 6)
 	{

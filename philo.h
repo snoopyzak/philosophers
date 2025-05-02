@@ -8,7 +8,7 @@
 
 typedef	pthread_mutex_t	t_mutex;
 
-typedef struct s_data_container	t_data_container; // forward declaration for compiler
+typedef struct s_data	t_data; // forward declaration for compiler
 
 typedef struct s_fork
 {
@@ -25,10 +25,10 @@ typedef struct s_philo
 	t_fork				*left_fork;
 	t_fork				*right_fork;
 	pthread_t			thread_id; // a philo is a thread
-	t_data_container	*data; // pointer to the data container
+	t_data				*data; // pointer to the data container
 }	t_philo;
 
-struct s_data_container // table for all the data
+struct s_data // table for all the data
 {
 	long	num_philos;
 	long	time_to_die;
