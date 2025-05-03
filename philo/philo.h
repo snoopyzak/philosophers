@@ -50,6 +50,8 @@ struct s_data // table for all the data
 	long	num_limit_meals; // [5] flag if -1
 	long	start_sim_time; // time passed since the program started
 	bool	end_simulation; // flag to stop the simulation if a philo dies or all are full
+	bool	all_threads_ready; // synchro philos
+	t_mutex	data_mutex; // avoid races while reading from table (data)
 	t_fork	*forks;
 	t_philo	*philos;
 };
@@ -60,3 +62,9 @@ void	*safe_malloc(size_t bytes);
 void	safe_mutex_handle(t_mutex *mutex, t_opcode opcode);
 void	safe_thread_handle(pthread_t *thread, void *(*f)(void *), void *data, t_opcode opcode);
 void	data_init(t_data *data);
+// setters and getters
+void	set_bool(t_mutex *mutex, bool *dest, bool value);
+bool	get_bool(t_mutex *mutex, bool *value);
+void	set_long(t_mutex *mutex, long *dest, long value);
+long	get_long(t_mutex *mutex, long *value);
+bool	simulation_finished(t_data *data);

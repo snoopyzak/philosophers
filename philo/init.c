@@ -38,7 +38,9 @@ void	data_init(t_data *data)
 
 	i = -1;
 	data->end_simulation = false;
+	data->all_threads_ready = false;
 	data->philos = safe_malloc(sizeof(t_philo) * data->num_philos);
+	safe_mutex_handle(&data->data_mutex, INIT);
 	data->forks = safe_malloc(sizeof(t_fork) * data->num_philos);
 	while (++i < data->num_philos)
 	{
