@@ -65,18 +65,20 @@ typedef struct s_philo
 
 struct s_data // table for all the data
 {
-	long	num_philos;
-	long	time_to_die;
-	long	time_to_eat;
-	long	time_to_sleep;
-	long	num_limit_meals; // [5] flag if -1
-	long	start_sim_time; // time passed since the program started
-	bool	end_simulation; // flag to stop the simulation if a philo dies or all are full
-	bool	all_threads_ready; // synchro philos
-	t_mutex	data_mutex; // avoid races while reading from table (data)
-	t_mutex	write_mutex;
-	t_fork	*forks;
-	t_philo	*philos;
+	long		num_philos;
+	long		time_to_die;
+	long		time_to_eat;
+	long		time_to_sleep;
+	long		num_limit_meals; // [5] flag if -1
+	long		start_sim_time; // time passed since the program started
+	bool		end_simulation; // flag to stop the simulation if a philo dies or all are full
+	bool		all_threads_ready; // synchro philos
+	long		threads_running_nbr;
+	pthread_t	monitor;
+	t_mutex		data_mutex; // avoid races while reading from table (data)
+	t_mutex		write_mutex;
+	t_fork		*forks;
+	t_philo		*philos;
 };
 
 void	write_status(t_philo_status status, t_philo *philo, bool debug);
@@ -90,6 +92,8 @@ void	safe_thread_handle(pthread_t *thread, void *(*f)(void *), void *data, t_opc
 void	data_init(t_data *data);
 // sync utils
 void	wait_all_threads(t_data *data);
+bool	all_threads_running(t_mutex *mutex, long *threads, long philo_nbr);
+void	increase_long(t_mutex *mutex, long *value);
 // setters and getters
 void	set_bool(t_mutex *mutex, bool *dest, bool value);
 bool	get_bool(t_mutex *mutex, bool *value);
@@ -99,3 +103,5 @@ bool	simulation_finished(t_data *data);
 // simulation
 void	*dinner_simulation(void *data);
 void	dinner_start(t_data *data);
+// monitor
+void	*monitor_dinner(void *table);

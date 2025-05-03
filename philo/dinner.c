@@ -1,9 +1,27 @@
 #include "philo.h"
 
-// TODO
 static	void	thinking(t_philo *philo)
 {
 	write_status(THINKING, philo, DEBUG_MODE);
+}
+
+/*
+	same algo but:
+		1- fake to lock the fork
+		2- sleep until the monitor will bust it
+*/
+void	*lone_philo(void *arg)
+{
+	t_philo	*philo;
+
+	philo = (t_philo *)arg;
+	wait_all_threads(philo->data);
+	set_long(&philo->philo_mutex, &philo->last_meal_time, gettime(MILLISECOND));
+	increase_long(&philo->data->data_mutex, &philo->data->threads_running_nbr);
+	write_status(TAKE_FIRST_FORK, philo, DEBUG_MODE);
+	while (!simulation_finished(philo->data))
+		usleep(200);
+	return (NULL);
 }
 
 /*
@@ -44,6 +62,11 @@ void	*dinner_simulation(void *data)
 
 	philo = (t_philo *)data;
 	wait_all_threads(philo->data);
+	// set time last meal
+	set_long(&philo->philo_mutex, &philo->last_meal_time, gettime(MILLISECOND));
+	// synchro with monitor
+	// increase a data variable counter, with all threads running
+	increase_long(&philo->data->data_mutex, &philo->data->threads_running_nbr);
 	// set last meal time
 	while (!simulation_finished(philo->data))
 	{
@@ -79,13 +102,16 @@ void	dinner_start(t_data *data)
 	if (data->num_limit_meals == 0)
 		return ;
 	else if (data->num_philos == 1)
-		;//TODO
+		safe_thread_handle(&data->philos[0].thread_id, lone_philo, &data->philos[0], CREATE);//TODO
 	else
 	{
 		while (i++ < data->num_philos)
 			safe_thread_handle(&data->philos[i].thread_id, dinner_simulation, 
 				&data->philos[i], CREATE);
-	}	// now all threads are ready !
+	}
+	// monitor
+	safe_thread_handle(&data->monitor, monitor_dinner, data, CREATE); //TODO
+	// now all threads are ready !
 	// start of simulation !
 	data->start_sim_time = gettime(MILLISECOND);
 	set_bool(&data->data_mutex, &data->all_threads_ready, true);
