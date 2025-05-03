@@ -105,3 +105,5 @@ void	*dinner_simulation(void *data);
 void	dinner_start(t_data *data);
 // monitor
 void	*monitor_dinner(void *table);
+// clean
+void	clean(t_data *data);

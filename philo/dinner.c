@@ -120,4 +120,6 @@ void	dinner_start(t_data *data)
 	while (++i < data->num_philos)
 		safe_thread_handle(&data->philos[i].thread_id, NULL, NULL, JOIN);
 	// If we manage to reach this line, all philos are FULL!
+	set_bool(&data->data_mutex, &data->end_simulation, true);
+	safe_thread_handle(&data->monitor, NULL, NULL, JOIN);
 }

@@ -51,6 +51,23 @@ void	precise_usleep(long usec, t_data *data)
 	}
 }
 
+void	clean(t_data *data)
+{
+	t_philo	*philo;
+	int		i;
+
+	i = -1;
+	while (++i < data->num_philos)
+	{
+		philo = data->philos + i;
+		safe_mutex_handle(&philo->philo_mutex, DESTROY);
+	}
+	safe_mutex_handle(&data->write_mutex, DESTROY);
+	safe_mutex_handle(&data->data_mutex, DESTROY);
+	free (data->forks);
+	free (data->philos);
+}
+
 void	error_exit(const char *error)
 {
 	printf("%s\n", error);
