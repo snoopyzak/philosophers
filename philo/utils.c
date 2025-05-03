@@ -41,7 +41,7 @@ void	precise_usleep(long usec, t_data *data)
 		remaining = usec - elapsed;
 		// to get a spinlock threshold
 		if (remaining > 1e3)
-			usleep(usec / 2);
+			usleep(remaining / 2);
 		else
 		{
 			// SPINLOCK
