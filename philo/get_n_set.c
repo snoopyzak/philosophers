@@ -43,5 +43,5 @@ long	get_long(t_mutex *mutex, long *value)
 // REDUNDANT?.. NAH!
 bool	simulation_finished(t_data *data)
 {
-	return (get_bool(&data->data_mutex, data->end_simulation));
+	return (get_bool(&data->data_mutex, &data->end_simulation));
 }

@@ -9,7 +9,7 @@ static void	write_status_debug(t_philo_status status, t_philo *philo, long elaps
 		printf("%-6ld %d has taken the second fork, fork n%d\n",
 			elapsed, philo->id, philo->second_fork->fork_id);
 	else if (EATING == status && !simulation_finished(philo->data))
-		printf("%-6ld %d is eating meal n%d\n", elapsed, philo->id, philo->meals_count);
+		printf("%-6ld %d is eating meal n%ld\n", elapsed, philo->id, philo->meals_count);
 	else if (SLEEPING == status && !simulation_finished(philo->data))
 		printf("%-6ld %d is sleeping\n", elapsed, philo->id);
 	else if (THINKING == status && !simulation_finished(philo->data))
