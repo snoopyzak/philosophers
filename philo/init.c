@@ -28,6 +28,7 @@ static void	philo_init(t_data *data)
 		philo->is_full = false;
 		philo->meals_count = 0;
 		philo->data = data;
+		safe_mutex_handle(&philo->philo_mutex, INIT);
 		assign_forks(philo, data->forks, i); // i : position in the table
 	}
 }
@@ -41,6 +42,7 @@ void	data_init(t_data *data)
 	data->all_threads_ready = false;
 	data->philos = safe_malloc(sizeof(t_philo) * data->num_philos);
 	safe_mutex_handle(&data->data_mutex, INIT);
+	safe_mutex_handle(&data->write_mutex, INIT);
 	data->forks = safe_malloc(sizeof(t_fork) * data->num_philos);
 	while (++i < data->num_philos)
 	{

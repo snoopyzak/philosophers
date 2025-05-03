@@ -6,6 +6,19 @@
 #include <sys/time.h> // gettimeofday
 #include <limits.h>
 #include <errno.h>
+// write function macro
+#define DEBUG_MODE	0
+
+// philosopher states
+typedef	enum	e_status
+{
+	EATING,
+	SLEEPING,
+	THINKING,
+	TAKE_FIRST_FORK,
+	TAKE_SECOND_FORK,
+	DIED,
+}	t_philo_status;
 
 // OPCode for mutex | thread funcs
 typedef enum	e_opcode
@@ -18,6 +31,14 @@ typedef enum	e_opcode
 	JOIN,
 	DETACH,
 }	t_opcode;
+
+// codes for gettime
+typedef	enum	e_time_code
+{
+	SECOND,
+	MILLISECOND,
+	MICROSECOND,
+}	t_time_code;
 
 typedef	pthread_mutex_t	t_mutex;
 
@@ -38,6 +59,7 @@ typedef struct s_philo
 	t_fork				*first_fork;
 	t_fork				*second_fork;
 	pthread_t			thread_id; // a philo is a thread
+	t_mutex				philo_mutex; // useful for races with the monitor
 	t_data				*data; // pointer to the data container
 }	t_philo;
 
@@ -52,19 +74,28 @@ struct s_data // table for all the data
 	bool	end_simulation; // flag to stop the simulation if a philo dies or all are full
 	bool	all_threads_ready; // synchro philos
 	t_mutex	data_mutex; // avoid races while reading from table (data)
+	t_mutex	write_mutex;
 	t_fork	*forks;
 	t_philo	*philos;
 };
 
+void	write_status(t_philo_status status, t_philo *philo, bool debug);
 void	error_exit(const char *error);
+long	gettime(t_time_code time_code);
+void	precise_usleep(long usec, t_data *data);
 void	parse_input(t_data *data, char **av);
 void	*safe_malloc(size_t bytes);
 void	safe_mutex_handle(t_mutex *mutex, t_opcode opcode);
 void	safe_thread_handle(pthread_t *thread, void *(*f)(void *), void *data, t_opcode opcode);
 void	data_init(t_data *data);
+// sync utils
+void	wait_all_threads(t_data *data);
 // setters and getters
 void	set_bool(t_mutex *mutex, bool *dest, bool value);
 bool	get_bool(t_mutex *mutex, bool *value);
 void	set_long(t_mutex *mutex, long *dest, long value);
 long	get_long(t_mutex *mutex, long *value);
 bool	simulation_finished(t_data *data);
+// simulation
+void	*dinner_simulation(void *data);
+void	dinner_start(t_data *data);
