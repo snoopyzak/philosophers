@@ -13,7 +13,7 @@ static	bool	philo_died(t_philo *philo)
 		return (false);
 	elapsed = gettime(MILLISECOND) - get_long(&philo->philo_mutex, &philo->last_meal_time);
 	// convert back to millisecond
-	t_to_die = philo->data->time_to_die / 1e3;
+	t_to_die = philo->data->time_to_die; // t_to_die = philo->data->time_to_die / 1e3;
 	if (elapsed > t_to_die)
 		return (true);
 	else
@@ -29,7 +29,7 @@ void	*monitor_dinner(void *table)
 	// make sure all philos are running
 	// spinlock till all threads run
 	while (!all_threads_running(&data->data_mutex, &data->threads_running_nbr, data->num_philos))
-		;
+		usleep(100);
 	while (!simulation_finished(data))
 	{
 		i = -1;
@@ -39,6 +39,7 @@ void	*monitor_dinner(void *table)
 			{
 				set_bool(&data->data_mutex, &data->end_simulation, true);
 				write_status(DIED, data->philos + i, DEBUG_MODE);
+				break ;
 			}
 		}
 

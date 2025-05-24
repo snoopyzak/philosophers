@@ -25,29 +25,42 @@ long	gettime(t_time_code time_code)
 	1- usleep most of the time not CPU intensive
 	2- refine last microsecs with spinlock
 */
-void	precise_usleep(long usec, t_data *data)
+// void	precise_usleep(long usec, t_data *data)
+// {
+// 	long	start;
+// 	long	elapsed;
+// 	long	remaining;
+
+// 	start = gettime(MICROSECOND);
+// 	while (gettime(MICROSECOND) - start < usec)
+// 	{
+// 		// 1)-
+// 		if (simulation_finished(data))
+// 			break ;
+// 		elapsed = gettime(MICROSECOND) - start;
+// 		remaining = usec - elapsed;
+// 		// to get a spinlock threshold
+// 		if (remaining > 1e3)
+// 			usleep(remaining / 2);
+// 		else
+// 		{
+// 			// SPINLOCK
+// 			while (gettime(MICROSECOND) - start < usec)
+// 				;
+// 		}
+// 	}
+// }
+
+void	precise_usleep(long duration, t_data *data)
 {
 	long	start;
-	long	elapsed;
-	long	remaining;
 
 	start = gettime(MICROSECOND);
-	while (gettime(MICROSECOND) - start < usec)
+	while (!simulation_finished(data))
 	{
-		// 1)-
-		if (simulation_finished(data))
-			break ;
-		elapsed = gettime(MICROSECOND) - start;
-		remaining = usec - elapsed;
-		// to get a spinlock threshold
-		if (remaining > 1e3)
-			usleep(remaining / 2);
-		else
-		{
-			// SPINLOCK
-			while (gettime(MICROSECOND) - start < usec)
-				;
-		}
+		if (gettime(MICROSECOND) - start >= duration)
+			break;
+		usleep(100);
 	}
 }
 

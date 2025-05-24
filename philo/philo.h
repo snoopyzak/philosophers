@@ -7,7 +7,7 @@
 #include <limits.h>
 #include <errno.h>
 // write function macro
-#define DEBUG_MODE	0
+#define DEBUG_MODE	1
 
 // philosopher states
 typedef	enum	e_status
