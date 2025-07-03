@@ -1,36 +1,33 @@
-# **************************************************************************** #
-#                                   MAKEFILE                                   #
-# **************************************************************************** #
+NAME	=	philo
+CC		=	cc
+CFLAGS	=	
+DEBUG	=	-g3
+FSAN	=	-fsanitize=thread
+INCLUDE	=	-I include/
+RM		=	rm -f
+SOURCES	=	src/main.c			\
+			src/utils.c			\
+			src/parser.c		\
+			src/actions.c		\
+			src/initializer.c	\
+			src/routines.c
+OBJECTS	=	$(SOURCES:.c=.o)
+LIB		=	-lpthread
 
-# Compiler and flags
-CC      = gcc
-CFLAGS  = -Wall -Wextra -Werror -pthread
 
-# Directories and file names
-NAME    = philo
-SRCS    = $(wildcard *.c)
-OBJS    = $(SRCS:.c=.o)
 
-# Colors
-GREEN   = \033[0;32m
-RESET   = \033[0m
-
-# Rules
 all: $(NAME)
 
-$(NAME): $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
-	@echo "$(GREEN)[OK] Compiled $(NAME)$(RESET)"
+$(NAME): $(OBJECTS)
+	@$(CC) $(CFLAGS) $(DEBUG) $(FSAN) $(INCLUDE) $(LIB) $^ -o $@
 
 %.o: %.c
-	$(CC) $(CFLAGS) -c $< -o $@
+	@$(CC) $(CFLAGS) $(DEBUG) $(FSAN) $(INCLUDE) -c $< -o $@
 
 clean:
-	rm -f $(OBJS)
+	@$(RM) $(OBJECTS)
 
 fclean: clean
-	rm -f $(NAME)
+	@$(RM) $(NAME)
 
 re: fclean all
-
-.PHONY: all clean fclean re
