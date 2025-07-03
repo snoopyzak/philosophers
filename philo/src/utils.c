@@ -54,7 +54,7 @@ int	ft_atoi(char const *string)
 	return (n * s);
 }
 
-bool	get_simulation_status(t_data *data)
+bool	get_simulation_status(t_data *data) // check if sim is still ongoing or done
 {
 	pthread_mutex_lock(&data->status_lock);
 	if (data->status == RUNNING)
@@ -66,7 +66,7 @@ bool	get_simulation_status(t_data *data)
 	return (false);
 }
 
-bool	philo_checker(t_philo *philo)
+bool	philo_checker(t_philo *philo) // check if max_meals were eaten already
 {
 	t_data	*data;
 	bool	done_eating;
