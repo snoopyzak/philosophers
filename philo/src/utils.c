@@ -40,7 +40,8 @@ size_t	ft_get_current_time(void)
 	return ((tv.tv_sec * 1000) + (tv.tv_usec / 1000));
 }
 
-bool	get_simulation_status(t_data *data) // check if sim is still ongoing or done
+// check if sim is still ongoing or done
+bool	get_simulation_status(t_data *data)
 {
 	pthread_mutex_lock(&data->status_lock);
 	if (data->status == RUNNING)
