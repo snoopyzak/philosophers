@@ -33,7 +33,8 @@ void	init_mutexes(t_data *data)
 	{
 		if (pthread_mutex_init(&data->forks[i], NULL))
 			ft_raise_error(ERR_MUTEX_FAILURE, 1);
-		if (pthread_mutex_init(&data->philosophers[i].emc_lock, NULL))
+		if (pthread_mutex_init(&data->philosophers[i].eaten_meals_count_lock,
+				NULL))
 			ft_raise_error(ERR_MUTEX_FAILURE, 1);
 		i++;
 	}

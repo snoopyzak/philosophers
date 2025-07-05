@@ -1,8 +1,6 @@
 NAME	=	philo
 CC		=	cc
-CFLAGS	=	-Wall -Wextra -Werror # -std=c99
-DEBUG	=	-g3
-FSAN	=	-fsanitize=thread
+CFLAGS	=	-Wall -Wextra -Werror
 INCLUDE	=	-I include/
 RM		=	rm -f
 SOURCES	=	src/main.c			\

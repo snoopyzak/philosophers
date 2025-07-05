@@ -8,7 +8,7 @@ static void	clean_up(t_data *data)
 	while (i < data->philo_count)
 	{
 		pthread_mutex_destroy(&data->forks[i]);
-		pthread_mutex_destroy(&data->philosophers[i].emc_lock);
+		pthread_mutex_destroy(&data->philosophers[i].eaten_meals_count_lock);
 		i++;
 	}
 	pthread_mutex_destroy(&data->status_lock);

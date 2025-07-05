@@ -61,13 +61,13 @@ bool	philo_checker(t_philo *philo) // check if max_meals were eaten already
 	data = philo->data;
 	if (!get_simulation_status(philo->data))
 		return (false);
-	pthread_mutex_lock(&philo->emc_lock);
+	pthread_mutex_lock(&philo->eaten_meals_count_lock);
 	done_eating = philo->eaten_meals_count > data->max_rounds;
 	if (!(data->max_rounds > 0 && done_eating))
 	{
-		pthread_mutex_unlock(&philo->emc_lock);
+		pthread_mutex_unlock(&philo->eaten_meals_count_lock);
 		return (false);
 	}
-	pthread_mutex_unlock(&philo->emc_lock);
+	pthread_mutex_unlock(&philo->eaten_meals_count_lock);
 	return (true);
 }

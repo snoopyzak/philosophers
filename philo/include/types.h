@@ -44,7 +44,7 @@ struct s_philo
 	int				eaten_meals_count;
 	size_t			meal_timestamp;
 	pthread_t		thread;
-	pthread_mutex_t	emc_lock;
+	pthread_mutex_t	eaten_meals_count_lock;
 	t_data			*data;
 };
 
