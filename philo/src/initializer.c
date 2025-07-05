@@ -1,25 +1,4 @@
-#include <philosophers.h>
-
-/**
- * @brief prints an error message
- * @param error_message the error message to print
- * @param exit_code the return code !
- * @return the exit_code !
- */
-static int	ft_raise_error(
-	char const *error_message,
-	int exit_code
-)
-{
-	int	l;
-
-	l = 0;
-	while (error_message[l])
-		l++;
-	write(2, "\e[1;31mError\e[1;0m ", 19);
-	write(2, error_message, l);
-	return (exit_code);
-}
+#include "philosophers.h"
 
 void	init_philos(t_data *data)
 {

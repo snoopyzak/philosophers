@@ -1,32 +1,5 @@
-#include <philosophers.h>
+#include "philosophers.h"
 
-/**
- * @brief prints an error message
- * @param error_message the error message to print
- * @param exit_code the return code !
- * @return the exit_code !
- */
-static int	ft_raise_error(
-	char const *error_message,
-	int exit_code
-)
-{
-	int	l;
-
-	l = 0;
-	while (error_message[l])
-		l++;
-	write(2, "\e[1;31mError\e[1;0m ", 19);
-	write(2, error_message, l);
-	return (exit_code);
-}
-
-/**
- * @brief cleans up everything
- * frees up every malloced memory
- * destroys every initialized mutex !
- * @param data parsed data !
- */
 static void	clean_up(t_data *data)
 {
 	int	i;
@@ -75,8 +48,7 @@ int	main(int ac, char **av)
 	t_data	data;
 
 	if (ac < 5 || ac > 6)
-		return (ft_raise_error(
-				ERR_BAD_ARGS, 1));
+		return (ft_raise_error(ERR_BAD_ARGS, 1));
 	if (init_data(&data, ac, av))
 		return (1);
 	init_philos(&data);

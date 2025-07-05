@@ -1,9 +1,6 @@
-#include <philosophers.h>
+#include "philosophers.h"
 
-/**
- * @brief sleep for n time !
- * @param duration time to sleep
- */
+// param: time to sleep
 static void	ft_sleep(size_t duration)
 {
 	size_t	start_time;

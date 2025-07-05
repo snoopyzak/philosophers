@@ -6,14 +6,13 @@
 
 typedef struct s_philo	t_philo;
 
-/// @brief simulation status (stopped/running)
 typedef enum e_status
 {
 	STOPPED,
 	RUNNING
 }	t_status;
 
-/// @brief timestamps | provided time to (eat, sleep, die)
+// timestamps | provided time to (eat, sleep, die)
 typedef struct s_ptimes
 {
 	size_t			time_start;
@@ -22,7 +21,7 @@ typedef struct s_ptimes
 	size_t			time_sleep;
 }	t_ptimes;
 
-/// @brief parsed data holder
+// parsed data holder
 typedef struct s_data
 {
 	int				philo_count;
@@ -36,7 +35,7 @@ typedef struct s_data
 	t_philo			*philosophers;
 }	t_data;
 
-/// @brief represent's a philosopher object
+// data for each one philo
 struct s_philo
 {
 	int				id;

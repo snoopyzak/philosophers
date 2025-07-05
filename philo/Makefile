@@ -1,6 +1,6 @@
 NAME	=	philo
 CC		=	cc
-CFLAGS	=	
+CFLAGS	=	-Wall -Wextra -Werror # -std=c99
 DEBUG	=	-g3
 FSAN	=	-fsanitize=thread
 INCLUDE	=	-I include/
@@ -14,20 +14,18 @@ SOURCES	=	src/main.c			\
 OBJECTS	=	$(SOURCES:.c=.o)
 LIB		=	-lpthread
 
-
-
 all: $(NAME)
 
 $(NAME): $(OBJECTS)
-	@$(CC) $(CFLAGS) $(DEBUG) $(FSAN) $(INCLUDE) $(LIB) $^ -o $@
+	$(CC) $(CFLAGS) $(DEBUG) $(FSAN) $(INCLUDE) $(LIB) $^ -o $@
 
 %.o: %.c
-	@$(CC) $(CFLAGS) $(DEBUG) $(FSAN) $(INCLUDE) -c $< -o $@
+	$(CC) $(CFLAGS) $(DEBUG) $(FSAN) $(INCLUDE) -c $< -o $@
 
 clean:
-	@$(RM) $(OBJECTS)
+	$(RM) $(OBJECTS)
 
 fclean: clean
-	@$(RM) $(NAME)
+	$(RM) $(NAME)
 
 re: fclean all

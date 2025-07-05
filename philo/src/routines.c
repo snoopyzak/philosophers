@@ -1,10 +1,5 @@
-#include <philosophers.h>
+#include "philosophers.h"
 
-/**
- * @brief checks if the time to die is passed (reached)
- * @param philo philosopher object ~
- * @return true if time to die is reached
- */
 static bool	check_timespent(t_philo *philo)
 {
 	t_data	*data;
@@ -22,14 +17,6 @@ static bool	check_timespent(t_philo *philo)
 	return (false);
 }
 
-/**
- * @brief loops for each philosopher
- * and checks-em out using `philo_checker`
- * @param data parsed data holder
- * @return false if some philosopher
- * reached max rounds !
- * true otherwise ~
- */
 static bool	eaten_meals_checker(t_data *data)
 {
 	int	i;

@@ -1,24 +1,29 @@
-#include <philosophers.h>
+#include "philosophers.h"
 
-/**
- * @brief prints an error message
- * @param error_message the error message to print
- * @param exit_code the return code !
- * @return the exit_code !
- */
-static int	ft_raise_error(
-	char const *error_message,
-	int exit_code
-)
+static int	ft_atoi(char const *string)
 {
-	int	l;
+	int	i;
+	int	n;
+	int	s;
 
-	l = 0;
-	while (error_message[l])
-		l++;
-	write(2, "\e[1;31mError\e[1;0m ", 19);
-	write(2, error_message, l);
-	return (exit_code);
+	n = 0;
+	i = 0;
+	s = 1;
+	while ((string[i] == 32) || (string[i] >= 9 && string[i] <= 13))
+		i++;
+	if (string[i] == '-')
+	{
+		s = -1;
+		i++;
+	}
+	if (string[i] == '-' || string[i] == '+')
+		i++;
+	while (string[i] >= '0' && string[i] <= '9')
+	{
+		n = (n * 10) + (string[i] - '0');
+		i++;
+	}
+	return (n * s);
 }
 
 static int	check_args(char **av)

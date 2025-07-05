@@ -1,4 +1,16 @@
-#include <philosophers.h>
+#include "philosophers.h"
+
+int	ft_raise_error(char const *error_message, int exit_code)
+{
+	int	len;
+
+	len = 0;
+	while (error_message[len])
+		len++;
+	write(2, "\e[1;31mError\e[1;0m ", 19);
+	write(2, error_message, len);
+	return (exit_code);
+}
 
 void	ft_show_status(t_philo *philo, char const *message)
 {
@@ -26,32 +38,6 @@ size_t	ft_get_current_time(void)
 
 	gettimeofday(&tv, NULL);
 	return ((tv.tv_sec * 1000) + (tv.tv_usec / 1000));
-}
-
-int	ft_atoi(char const *string)
-{
-	int	i;
-	int	n;
-	int	s;
-
-	n = 0;
-	i = 0;
-	s = 1;
-	while ((string[i] == 32) || (string[i] >= 9 && string[i] <= 13))
-		i++;
-	if (string[i] == '-')
-	{
-		s = -1;
-		i++;
-	}
-	if (string[i] == '-' || string[i] == '+')
-		i++;
-	while (string[i] >= '0' && string[i] <= '9')
-	{
-		n = (n * 10) + (string[i] - '0');
-		i++;
-	}
-	return (n * s);
 }
 
 bool	get_simulation_status(t_data *data) // check if sim is still ongoing or done
