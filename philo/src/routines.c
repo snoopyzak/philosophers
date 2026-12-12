@@ -51,24 +51,27 @@ static bool	eaten_meals_checker(t_data *data)
 static void	monitor_checker(t_philo *philo)
 {
 	t_data	*data;
+	size_t	now;
 
 	data = philo->data;
-	if (data->max_rounds > 0)
+	if (data->max_rounds > 0 && eaten_meals_checker(data))
 	{
-		if (eaten_meals_checker(data))
-		{
-			pthread_mutex_lock(&data->status_lock);
-			data->status = STOPPED;
-			pthread_mutex_unlock(&data->status_lock);
-		}
-	}
-	if (check_timespent(philo))
-	{
-		ft_show_status(philo, "\e[1;31mdied\e[0m");
 		pthread_mutex_lock(&data->status_lock);
 		data->status = STOPPED;
 		pthread_mutex_unlock(&data->status_lock);
 	}
+	if (!check_timespent(philo))
+		return ;
+	now = ft_get_current_time() - data->time_stamps.time_start;
+	pthread_mutex_lock(&data->status_lock);
+	if (data->status == RUNNING)
+	{
+		pthread_mutex_lock(&data->print_lock);
+		printf("%zu\t%i \e[1;31mdied\e[0m\n", now, philo->id);
+		pthread_mutex_unlock(&data->print_lock);
+	}
+	data->status = STOPPED;
+	pthread_mutex_unlock(&data->status_lock);
 }
 
 void	*rt_philosopher(void *ctx)
@@ -79,7 +82,7 @@ void	*rt_philosopher(void *ctx)
 	philo = (t_philo *)ctx;
 	data = philo->data;
 	if (philo->id % 2 == 0)
-		usleep(100);
+		usleep(data->time_stamps.time_eat * 500);
 	while (true)
 	{
 		if (!get_simulation_status(data))
