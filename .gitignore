@@ -1,0 +1,12 @@
+# build artifacts
+*.o
+*.a
+*.d
+a.out
+*.dSYM/
+philo/philo
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
