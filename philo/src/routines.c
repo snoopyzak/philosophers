@@ -89,7 +89,10 @@ void	*rt_philosopher(void *ctx)
 			break ;
 		on_ready(philo);
 		if (data->philo_count == 1)
+		{
+			pthread_mutex_unlock(&data->forks[philo->rfork]);
 			break ;
+		}
 		on_eat(philo);
 		on_hold(philo);
 	}

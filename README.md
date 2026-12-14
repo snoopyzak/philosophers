@@ -3,6 +3,7 @@
 ![Language](https://img.shields.io/badge/language-C-blue)
 ![Concurrency](https://img.shields.io/badge/concurrency-pthreads-green)
 ![School](https://img.shields.io/badge/1337-42%20Network-black)
+[![CI](https://github.com/snoopyzak/philosophers/actions/workflows/ci.yml/badge.svg)](https://github.com/snoopyzak/philosophers/actions/workflows/ci.yml)
 
 My solution to the **dining philosophers problem**, a classic concurrency exercise, using POSIX threads and mutexes.
 
