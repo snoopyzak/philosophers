@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-race-check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: philo
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: make
+
+      - name: Single philosopher dies on time
+        run: ./philo 1 800 200 200 | grep -q "died"
+
+      - name: ThreadSanitizer (no data races, no misuse of mutexes)
+        run: |
+          cc -g -fsanitize=thread -pthread -Iinclude src/*.c -o philo_tsan
+          # TSan exits with code 66 when it reports a problem
+          ./philo_tsan 1 800 200 200 > /dev/null
+          ./philo_tsan 5 800 200 200 7 > /dev/null
+          ./philo_tsan 4 410 200 200 5 > /dev/null
